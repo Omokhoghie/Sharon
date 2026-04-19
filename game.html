@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Blast — Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+
+<!-- Floating candy background -->
+<div class="candy-bg">
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+</div>
+
+<!-- ── TOP BAR ── -->
+<div class="top-bar">
+    <div class="top-user">👤 <span id="user"></span></div>
+
+    <div class="timer-ring">
+        <svg viewBox="0 0 44 44">
+            <circle class="ring-bg"   cx="22" cy="22" r="18"/>
+            <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="18"/>
+        </svg>
+        <span id="time">5:00</span>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">⬅️</button>
+</div>
+
+<!-- ── SCORE / COMBO / LEVEL BAR ── -->
+<div class="score-bar">
+    <div class="score-item">
+        <span class="score-label">SCORE</span>
+        <span class="score-val" id="score">0</span>
+    </div>
+
+    <div class="score-item">
+        <span class="score-label">COMBO</span>
+        <span class="score-val" id="combo-display">0/5</span>
+    </div>
+
+    <div class="level-pill">
+        <select id="level" onchange="onLevelChange()">
+            <option value="easy">🌱 Easy</option>
+            <option value="medium">🔥 Medium</option>
+            <option value="hard">💎 Hard</option>
+        </select>
+    </div>
+</div>
+
+<!-- ── GAME CARD ── -->
+<div class="game-card">
+    <div class="question-box" id="question">Loading...</div>
+    <div class="choices"      id="choices"></div>
+    <div class="popup"        id="popup"></div>
+</div>
+
+<!-- ── LEADERBOARD ── -->
+<div class="leaderboard">
+    <h3 class="lb-title">🏆 Top Players</h3>
+    <ul id="leaderboard" class="lb-list"></ul>
+</div>
+
+<!-- ── COMBO BANNER (centred overlay, no interaction) ── -->
+<div class="combo-banner" id="combo-banner"></div>
+
+<!-- ── GAME OVER OVERLAY ── -->
+<div class="gameover-overlay" id="gameover" style="display:none">
+    <div class="gameover-card">
+        <div class="go-emoji" id="go-emoji">🎉</div>
+        <h2 class="go-title">Time's Up!</h2>
+        <p class="go-score">Your Score: <strong id="go-score">0</strong></p>
+        <p class="go-combos">Combos earned: <strong id="go-combos">0</strong> 🔥</p>
+        <button class="btn btn-login go-btn" onclick="restartGame()">🔄 Play Again</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

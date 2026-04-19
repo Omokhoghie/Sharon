@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Blast — Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+<!-- Floating candy background -->
+<div class="candy-bg">
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+    <span>🍬</span><span>⭐</span><span>🍭</span><span>💎</span>
+</div>
+
+<div class="login-wrap">
+
+    <div class="logo-area">
+        <div class="logo-icon">🧠</div>
+        <h1 class="logo-title">Math<br><span>Blast!</span></h1>
+        <p class="logo-sub">Solve fast. Score big.</p>
+    </div>
+
+    <!-- TAB SWITCHER -->
+    <div class="tab-bar">
+        <button class="tab active" id="tab-login"  onclick="switchTab('login')">🚀 Login</button>
+        <button class="tab"        id="tab-signup" onclick="switchTab('signup')">✨ Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="login-card" id="form-login">
+        <input id="login-username" class="field" placeholder="👤  Username" autocomplete="off" autocapitalize="off">
+        <input id="login-password" class="field" type="password" placeholder="🔒  Password">
+        <button class="btn btn-login" onclick="login()">🚀 Login</button>
+        <p id="login-msg" class="msg"></p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="login-card" id="form-signup" style="display:none">
+        <input id="signup-username" class="field" placeholder="👤  Username (min 3 chars)" autocomplete="off" autocapitalize="off">
+        <input id="signup-email"    class="field" type="email"    placeholder="📧  Email address">
+        <input id="signup-password" class="field" type="password" placeholder="🔒  Password (min 6 chars)">
+        <button class="btn btn-signup" onclick="signup()">✨ Create Account</button>
+        <p id="signup-msg" class="msg"></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
